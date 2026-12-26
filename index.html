@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Letter for You</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Dancing+Script:wght@500&family=Great+Vibes&family=Libre+Baskerville:wght@400;700&family=Pacifico&family=Playfair+Display:wght@600&family=Quicksand:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <!-- PART 1: Creator -->
+  <section id="creator" class="screen">
+    <div class="card">
+      <h1>Write from the heart</h1>
+      <section class="theme-panel" aria-labelledby="theme-heading">
+        <div class="theme-heading-row">
+          <h2 id="theme-heading">Choose a theme</h2>
+          <span id="theme-status" class="theme-status" aria-live="polite"></span>
+        </div>
+        <div class="theme-categories" role="group" aria-label="Theme category">
+          <button type="button" class="theme-category" data-category="boy" aria-pressed="false">
+            Boy
+          </button>
+          <button type="button" class="theme-category" data-category="girl" aria-pressed="true">
+            Girl
+          </button>
+        </div>
+        <div id="theme-grid" class="theme-grid" role="radiogroup" aria-label="Available themes"></div>
+      </section>
+      <label for="to">Their name</label>
+      <input id="to" maxlength="40" placeholder="Who is this for?">
+      <label for="from">Your name</label>
+      <input id="from" maxlength="40" placeholder="How you'll sign it">
+      <label for="q">Your question</label>
+      <input id="q" maxlength="100" value="Will you be my Valentine?">
+      <label for="text">Your letter</label>
+      <textarea id="text" maxlength="2000">My dearest,
+
+There is something I have wanted to tell you for a while.
+
+You make ordinary days feel special. Your laugh stays with me long after we say goodbye, and I find myself saving little stories just to share them with you.
+
+I like you, more than I have known how to say.
+
+With all my heart,</textarea>
+      <div class="row"><button id="create">Create confession link</button></div>
+      <p id="error" role="alert"></p>
+      <div id="result">
+        <label for="link">Your link</label>
+        <input id="link" readonly>
+        <div class="row">
+          <button id="copy">Copy link</button>
+          <a id="preview" class="btn alt" target="_blank" rel="noopener">Preview</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART 2: Question -->
+  <section id="question" class="screen center">
+    <h1 id="hello"></h1>
+    <h1 id="ask"></h1>
+    <div class="choices">
+      <button id="yes">Yes</button>
+      <button id="no" class="alt">No</button>
+    </div>
+  </section>
+
+  <!-- PART 2: Letter reveal -->
+  <section id="reveal" class="screen">
+    <div class="roll"></div>
+    <div class="paper"><div class="clip"><div id="letter"></div></div></div>
+    <div class="roll"></div>
+  </section>
+
+  <!-- Fallback -->
+  <section id="fallback" class="screen center">
+    <h1>This letter lost its way</h1>
+    <p>The link is empty or incomplete. Ask the sender to copy the whole link and send it again.</p>
+    <div class="row"><a class="btn" id="fresh" href="#">Write your own letter</a></div>
+  </section>
+</main>
+<script type="module" src="/script.js"></script>
+</body>
+</html>
