@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Will You Be My Valentine?</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      padding: 24px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, #ffe0e9, #fff8ef 55%, #e6dcf4);
+      color: #4a2c3a;
+      font-family: Georgia, serif;
+      text-align: center;
+    }
+
+    main {
+      width: min(100%, 560px);
+      padding: clamp(28px, 7vw, 52px) clamp(20px, 6vw, 44px);
+      border: 1px solid rgba(255, 255, 255, .8);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, .76);
+      box-shadow: 0 18px 50px rgba(120, 60, 100, .16);
+    }
+
+    h1 {
+      margin: 0 0 28px;
+      color: #b83b5e;
+      font-size: clamp(2rem, 8vw, 3.2rem);
+      line-height: 1.15;
+      text-wrap: balance;
+    }
+
+    .buttons {
+      min-height: 110px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(20px, 8vw, 44px);
+    }
+
+    button {
+      min-width: 96px;
+      min-height: 48px;
+      padding: 12px 24px;
+      border: 0;
+      border-radius: 999px;
+      background: #b83b5e;
+      color: #fff;
+      font: 600 1.1rem Georgia, serif;
+      cursor: pointer;
+      transition: transform 220ms ease;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #74539a;
+      outline-offset: 4px;
+    }
+
+    #yes {
+      transform: scale(var(--yes-scale, 1));
+      z-index: 1;
+    }
+
+    #no {
+      background: #ddd0f0;
+      color: #4a2c3a;
+      transform: scale(var(--no-scale, 1));
+    }
+
+    #success {
+      min-height: 1.5em;
+      margin: 20px 0 0;
+      color: #8e3150;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      button {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Will you be my Valentine?</h1>
+    <div class="buttons">
+      <button id="yes" type="button">Yes</button>
+      <button id="no" type="button">No</button>
+    </div>
+    <p id="success" aria-live="polite"></p>
+  </main>
+
+  <script>
+    // Adjust these values to change how quickly the buttons resize.
+    const SHRINK_RATE = 0.1;
+    const GROW_RATE = 0.1;
+    const MIN_NO_SCALE = 0.2;
+    const MAX_YES_SCALE = 2.6;
+
+    const yesButton = document.querySelector('#yes');
+    const noButton = document.querySelector('#no');
+    const successMessage = document.querySelector('#success');
+
+    let noScale = 1;
+    let yesScale = 1;
+    let isFinished = false;
+
+    function reactToNo() {
+      if (isFinished) {
+        return;
+      }
+
+      noScale = Math.max(MIN_NO_SCALE, noScale - SHRINK_RATE);
+      yesScale = Math.min(MAX_YES_SCALE, yesScale + GROW_RATE);
+
+      noButton.style.setProperty('--no-scale', noScale);
+      yesButton.style.setProperty('--yes-scale', yesScale);
+    }
+
+    // Hovering or clicking No each counts as an interaction.
+    noButton.addEventListener('pointerenter', reactToNo);
+    noButton.addEventListener('click', reactToNo);
+
+    yesButton.addEventListener('click', () => {
+      isFinished = true;
+      yesButton.disabled = true;
+      noButton.disabled = true;
+      successMessage.textContent = 'Great choice! 🎉';
+    });
+  </script>
+</body>
+</html>

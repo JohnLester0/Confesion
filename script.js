@@ -80,8 +80,15 @@ $('copy').onclick = async () => {
   }, 2000);
 };
 
-/* ===== Recipient: No shrinks once, Yes reveals ===== */
+/* ===== Recipient: No reactions and Yes reveals ===== */
 let letterData;
+const noReactions = [
+  'Are you sure?',
+  'Think again! 🥺',
+  'Pretty please?',
+  'Last chance! 💔'
+];
+let noClickCount = 0;
 
 const THEME_STORAGE_KEY = 'confession-profile-theme';
 
@@ -298,9 +305,9 @@ document.querySelectorAll('.theme-category').forEach((button) => {
 });
 
 $('no').onclick = () => {
-  $('no').disabled = true;          // blocks any further clicks
-  $('no').classList.add('shrink');  // 3-second shrink
-  $('yes').classList.add('eager');
+  // Cycle reactions without changing either button's position.
+  $('no-reaction').textContent = noReactions[noClickCount % noReactions.length];
+  noClickCount++;
 };
 
 $('yes').onclick = () => {
